@@ -93,7 +93,9 @@ export function WizardProvider({ children, initialData }) {
         canonicalUrl: initialData.canonicalUrl || initialData.canonical_url || "",
         onlineCashOff: initialData.onlineCashOff || initialData.online_cash_off || "",
         collections: parseArrayData(initialData.collections),
-        faqs: parseArrayData(initialData.faqs),
+        faqs: Array.isArray(initialData.faqs) 
+          ? initialData.faqs 
+          : (typeof initialData.faqs === 'string' ? JSON.parse(initialData.faqs || '[]') : []),
         variants: parsedVariants,
         components: initialData.components ? (typeof initialData.components === 'string' ? JSON.parse(initialData.components) : initialData.components) : prev.components,
         productAddons: initialData.productAddons ? (typeof initialData.productAddons === 'string' ? JSON.parse(initialData.productAddons) : initialData.productAddons) : prev.productAddons,

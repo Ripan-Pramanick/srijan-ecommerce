@@ -7,21 +7,25 @@ import { Plus, Trash2 } from "lucide-react";
 export default function Step8Policies() {
   const { formData, updateFormData } = useWizard();
   
-  // Safe array fallback to prevent map/length errors
   const currentFaqs = Array.isArray(formData.faqs) ? formData.faqs : [];
 
   const addFaq = () => {
-    const newFaq = { id: Date.now(), question: "", answer: "" };
+    const newFaq = { 
+      id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `faq-${Date.now()}-${Math.random()}`, 
+      question: "", 
+      answer: "" 
+    };
     updateFormData({ faqs: [...currentFaqs, newFaq] });
   };
 
-  const removeFaq = (id) => {
-    updateFormData({ faqs: currentFaqs.filter(f => f.id !== id) });
+  const removeFaq = (targetIndex) => {
+    updateFormData({ faqs: currentFaqs.filter((_, idx) => idx !== targetIndex) });
   };
 
-  const updateFaq = (id, field, value) => {
+ 
+  const updateFaq = (targetIndex, field, value) => {
     updateFormData({
-      faqs: currentFaqs.map(f => f.id === id ? { ...f, [field]: value } : f)
+      faqs: currentFaqs.map((f, idx) => idx === targetIndex ? { ...f, [field]: value } : f)
     });
   };
 
@@ -67,7 +71,7 @@ export default function Step8Policies() {
               {currentFaqs.map((faq, idx) => (
                 <div key={faq.id || idx} className="bg-gray-50 p-4 rounded-xl border border-gray-200 relative group">
                   <button
-                    onClick={() => removeFaq(faq.id)}
+                    onClick={() => removeFaq(idx)}
                     className="absolute top-4 right-4 p-1.5 text-gray-400 bg-white border border-gray-200 rounded-md hover:text-red-500 hover:border-red-200 transition-colors"
                   >
                     <Trash2 size={14} />
@@ -80,14 +84,14 @@ export default function Step8Policies() {
                       type="text"
                       placeholder="e.g. Does this saree come with a stitched blouse?"
                       value={faq.question || ""}
-                      onChange={(e) => updateFaq(faq.id, 'question', e.target.value)}
+                      onChange={(e) => updateFaq(idx, 'question', e.target.value)}
                       className="w-full text-[13px] font-bold border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:border-blue-500 bg-white pr-10"
                     />
                     <textarea
                       rows="2"
                       placeholder="Provide a clear and helpful answer..."
                       value={faq.answer || ""}
-                      onChange={(e) => updateFaq(faq.id, 'answer', e.target.value)}
+                      onChange={(e) => updateFaq(idx, 'answer', e.target.value)}
                       className="w-full text-[13px] border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:border-blue-500 bg-white resize-none"
                     ></textarea>
                   </div>
