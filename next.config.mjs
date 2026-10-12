@@ -4,20 +4,21 @@ const nextConfig = {
     return [
       {
         source: "/assets/:path*",
-        destination:
-          "https://fzhxybcrddmyklrdjgwz.supabase.co/storage/v1/object/public/:path*",
+        destination: "https://fzhxybcrddmyklrdjgwz.supabase.co/storage/v1/object/public/:path*",
       },
     ];
   },
 
   images: {
+   
+    
     remotePatterns: [
-      // Supabase Storage
+      // Supabase Storage (Broadened for safety)
       {
         protocol: "https",
         hostname: "fzhxybcrddmyklrdjgwz.supabase.co",
         port: "",
-        pathname: "/storage/v1/object/public/**",
+        pathname: "/**",
       },
 
       // Other remote image sources

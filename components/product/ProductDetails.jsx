@@ -229,7 +229,7 @@ export default function ProductDetails({ product }) {
                 <Image 
                   src={images[mainImageIndex].url} 
                   alt={images[mainImageIndex].alt}
-                  
+                  unoptimized
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 500px" 
