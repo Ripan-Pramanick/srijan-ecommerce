@@ -27,9 +27,9 @@ export async function POST(req) {
 
     const event = JSON.parse(rawBody);
 
-    // 2. Handle Payment Success
+    
     if (event.event === 'payment.captured' || event.event === 'order.paid') {
-      // Assuming you passed your Database Order ID in Razorpay's notes object during checkout
+     
       const dbOrderId = event.payload.payment.entity.notes.orderId;
       const razorpayPaymentId = event.payload.payment.entity.id;
 
@@ -38,7 +38,7 @@ export async function POST(req) {
         return NextResponse.json({ error: 'Order ID missing' }, { status: 400 });
       }
 
-      // 3. Update the order status in PostgreSQL
+     
       const { error } = await supabaseAdmin
         .from('orders')
         .update({ 
