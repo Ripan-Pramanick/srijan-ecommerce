@@ -10,18 +10,16 @@ const nextConfig = {
   },
 
   images: {
-   
+    
+    unoptimized: true, 
     
     remotePatterns: [
-      // Supabase Storage (Broadened for safety)
       {
         protocol: "https",
         hostname: "fzhxybcrddmyklrdjgwz.supabase.co",
         port: "",
         pathname: "/**",
       },
-
-      // Other remote image sources
       {
         protocol: "https",
         hostname: "randomuser.me",
