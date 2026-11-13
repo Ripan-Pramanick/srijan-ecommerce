@@ -26,7 +26,7 @@ export const metadata = {
 
 export default function ShopStylePage() {
   return (
-    <>
+    <> 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
